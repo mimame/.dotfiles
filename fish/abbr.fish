@@ -1,9 +1,9 @@
 # Fish abbreviations and aliases configuration
 #
 # Layout: shell basics, navigation, file system, search, editors, viewers,
-# development tools, package managers (prek, Homebrew, Nix), system,
-# network, logs, then the per-tool blocks (Docker, Zellij) and the
-# config-editing helpers at the end.
+# development tools, AI CLIs, package managers (prek, Homebrew, Nix),
+# system, network, logs, then the per-tool blocks (Docker, Incus and
+# distrobox, Zellij) and the config-editing helpers at the end.
 
 # --- Basic Shell ---
 abbr sfish "source $__fish_config_dir/config.fish"
@@ -21,7 +21,6 @@ end
 
 # --- File System ---
 # Create and list
-abbr md 'mkdir -pv'
 abbr mk 'mkdir -pv'
 abbr tree 'erd --layout inverted --human'
 
@@ -61,6 +60,7 @@ abbr f 'fd --hidden --strip-cwd-prefix'
 abbr grep rg
 abbr rg $rg_cmd
 abbr s $rg_cmd
+abbr rpl ruplacer # find-and-replace across files
 
 # --- Editors ---
 abbr h hx
@@ -90,6 +90,13 @@ abbr tfa 'tofu apply'
 abbr tfi 'tofu init'
 abbr tfp 'tofu plan'
 
+# --- AI CLIs ---
+# opencode is the default agent; ollama serves the local models.
+if command -q ollama
+    abbr ol ollama
+end
+abbr oc opencode
+
 # --- Prek ---
 # prek is the fast, Rust replacement for pre-commit in this repo
 abbr pr 'prek run'
@@ -98,15 +105,26 @@ abbr prd 'prek run --show-diff-on-failure'
 abbr pru 'prek autoupdate'
 
 # --- Homebrew ---
-abbr bi 'brew install'
-abbr br 'brew remove'
-abbr bs 'brew search'
-abbr binfo 'brew info'
-abbr bl 'brew list'
-abbr bu 'brew update && brew upgrade'
+# Guarded: on NixOS `brew` does not exist, and an unguarded `abbr br`
+# shadowed broot's `br` function (abbrs beat functions at the command
+# position). brew remove is `brem`, not `br`, so `br` stays broot's on
+# macOS too.
+if command -q brew
+    abbr bi 'brew install'
+    abbr brem 'brew remove'
+    abbr bs 'brew search'
+    abbr binfo 'brew info'
+    abbr bl 'brew list'
+    abbr bu 'brew update && brew upgrade'
+end
 
 # --- Nix and NixOS ---
 abbr nsp 'nix-shell -p'
+# nrv runs nixpkgs-review from the channel without installing it.
+# `nrvo <output-file> <pr>` adds --output, which writes the list of
+# changed drv paths to a file.
+abbr nrv 'nix run nixpkgs#nixpkgs-review -- pr'
+abbr nrvo 'nix run nixpkgs#nixpkgs-review -- pr --output'
 
 # Everything under one visible prefix `nixos-`, so it is obvious these are
 # store-writers. No cryptic sigla. Deliberately none is named
@@ -140,7 +158,9 @@ abbr nixos-repair 'sudo nix-store --verify --check-contents --repair'
 # --- System and Processes ---
 abbr htop btop
 abbr top btop
-abbr tp btop
+if command -q procs
+    abbr ps procs
+end
 abbr k 'pkill -9 -f'
 abbr pkill 'pkill -9 -f'
 abbr pgrep 'pgrep -f'
@@ -150,6 +170,7 @@ abbr u topgrade
 abbr myip "dig -4 +short myip.opendns.com @resolver1.opendns.com"
 abbr wget wget2
 abbr download get
+abbr dg doggo
 
 # --- Logs ---
 # Unified prefix: klog* = kernel (dmesg), jlog* = journal (journalctl)
@@ -182,11 +203,19 @@ abbr di 'docker images'
 abbr dps 'docker ps'
 abbr dpsa 'docker ps -a'
 
+# --- Incus and distrobox ---
+# Incus is the VM/container host on this machine; these are the
+# subcommands typed daily. For the rest, incus autocompletes.
+abbr ils 'incus list'
+abbr iexec 'incus exec -it --'
+abbr ish 'incus shell'
+abbr dbx distrobox
+
 # --- Zellij ---
 abbr zj zellij
 abbr za 'zellij attach'
-abbr zl 'zellij list-sessions'
-abbr zk 'zellij kill-session'
+abbr zls 'zellij list-sessions'
+abbr zkill 'zellij kill-session'
 abbr ze 'zellij edit'
 abbr zr 'zellij run'
 
