@@ -400,15 +400,19 @@
   helper = cache --timeout 86400
 
 [delta]
-  # side-by-side lives in a feature (not a plain [delta] key) because delta
-  # booleans can only be turned ON: once [delta] says true, no feature, flag,
-  # or env var can turn it off. As a feature, renderers that need a stacked
-  # layout (narrow lazygit panels) simply exclude it from --features.
-  features                     = side-by-side unobtrusive-line-numbers decorations
+  # side-by-side and hyperlinks live in features (not plain [delta] keys)
+  # because delta booleans can only be turned ON: once [delta] says true, no
+  # feature, flag, or env var can turn it off. As features, renderers that
+  # need a stacked layout (narrow lazygit panels) simply exclude them from
+  # --features.
+  features                     = side-by-side unobtrusive-line-numbers decorations hyperlinks
   whitespace-error-style       = 1 reverse
 
 [delta "side-by-side"]
-  side-by-side                 = true
+  # hunk,N needs delta >= 0.21.1: only hunks that both add and remove lines
+  # render side-by-side, and only at >= N columns; pure add/remove hunks use
+  # the full width in a single column
+  side-by-side                 = hunk,120
 
 [delta "unobtrusive-line-numbers"]
   line-numbers-left-format     = "{nm:>4}┊"
@@ -420,6 +424,11 @@
   file-style                   = bold yellow ul
   file-decoration-style        = none
   hunk-header-decoration-style = yellow box
+
+[delta "hyperlinks"]
+  # OSC8 file/commit links, clickable in ghostty/kitty; terminals without
+  # support print the plain names, so it degrades safely
+  hyperlinks                   = true
 
 [diff]
   # https://git-scm.com/docs/git-config#Documentation/git-config.txt-codehistogramcode
