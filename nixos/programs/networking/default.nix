@@ -5,6 +5,23 @@
 # ----------------------------------------------------------------------------
 { pkgs, ... }:
 {
+  # Tailscale: mesh VPN for remote SSH. Pure client role (useRoutingFeatures
+  # stays "none"): this box only talks to tailnet peers, it routes nothing.
+  # No extra systemPackages entry: the module adds the CLI itself.
+  # openFirewall stays off (default): tailscaled punches UDP holes
+  # outbound, so it needs no inbound port on the LAN firewall.
+  services.tailscale = {
+    enable = true;
+    # Tailscale SSH: inbound ssh arrives through the tunnel, authenticated
+    # by tailnet identity (no sshd, no authorized_keys). The module applies
+    # this via a oneshot `tailscale set` after tailscaled starts.
+    # WHY a manual step survives this: the oneshot fires at daemon start,
+    # before the first `tailscale up` exists, and a logged-out daemon drops
+    # it. Run `sudo tailscale set --ssh` once after the first login; from
+    # then on the oneshot re-applies it on every restart.
+    extraSetFlags = [ "--ssh" ];
+  };
+
   # Network diagnostic programs
   programs = {
     mtr.enable = true; # Network diagnostic (traceroute + ping)
