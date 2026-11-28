@@ -1,3 +1,5 @@
+# Upstream-recommended macOS tap for pay-respects
+tap "timescam/tap"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # Download with resuming and segmented downloading
@@ -156,6 +158,8 @@ brew "onefetch"
 brew "opencode"
 # Painless compression and decompression for your terminal
 brew "ouch"
+# Command suggestions, command-not-found and thefuck replacement (Rust)
+brew "pay-respects"
 # Command-line tool to generate, analyze, convert and manipulate colors
 brew "pastel"
 # AI agent toolkit
