@@ -34,7 +34,6 @@
     ++ (with pkgs.unstable; [
       # --- System Monitoring ---
       (if config.hardware.nvidia.prime.offload.enable then btop-cuda else btop) # Resource monitor with optional GPU support
-      ctop # Container metrics (top-like)
       dool # System activity reporter
       fastfetch # System info tool (neofetch-like)
       inxi # Full-featured CLI system info

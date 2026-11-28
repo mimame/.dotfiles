@@ -14,7 +14,6 @@
 
   environment.systemPackages = with pkgs.unstable; [
     # --- Shell Enhancements ---
-    any-nix-shell # Universal Nix shell experience
     atuin # Modern shell history manager (sync across machines)
     # carapace # Command-line argument completer
     # carapace-bridge # Bridge for carapace completions

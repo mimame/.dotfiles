@@ -14,7 +14,6 @@
     gg-jj # GUI for the version control system Jujutsu
 
     # --- Git Extensions ---
-    bfg-repo-cleaner # Remove large/sensitive data from repos
     convco # Conventional commits checker
     git-extras # Extra Git commands
     git-filter-repo # Rewrite Git history (filter-branch alternative)
@@ -29,7 +28,6 @@
     onefetch # Git repo summary (like neofetch for Git)
 
     # --- Git Hooks & Quality ---
-    pre-commit # Multi-language pre-commit hook framework
     prek # Fast pre-commit hook manager (Rust)
 
     # --- Git TUIs ---

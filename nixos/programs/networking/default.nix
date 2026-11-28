@@ -37,7 +37,6 @@
       gping # Ping with graph
       grpcurl # gRPC client
       httpie # User-friendly HTTP client
-      is-fast # Website speed tester
       oha # HTTP load testing
       speedtest-go # Speed test CLI
       urlscan # Scan URLs for malicious activity

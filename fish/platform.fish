@@ -2,9 +2,6 @@
 # This file is dynamically sourced by config.fish based on the detected OS.
 
 if set -q IS_NIXOS; and test "$IS_NIXOS" = true
-    # NixOS specific shell integrations
-    source_transient any-nix-shell "any-nix-shell fish --info-right" $__fish_config_dir/config.fish
-
     # Systemd Shortcuts
     # System
     abbr scd 'sudo systemctl disable'

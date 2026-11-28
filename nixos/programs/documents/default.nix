@@ -11,7 +11,6 @@
     pdfcraft # Open-source PDF workbench (read, organize, secure documents)
     pdfsam-basic # Split and merge PDFs
     pdftk # PDF toolkit (CLI)
-    pdfchain # GUI frontend for pdftk
     poppler-utils # PDF utilities (pdftotext, pdfimages)
     qpdf # Structural PDF transformation
     tdf # TUI-based PDF viewer (terminal preview)

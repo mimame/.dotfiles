@@ -82,8 +82,6 @@ brew "golangci-lint"
 brew "gomi"
 # CLI for Drive, Gmail, Calendar, Sheets, Docs, Chat, Admin, and more
 brew "googleworkspace-cli"
-# Command-line tool for generating regular expressions
-brew "grex"
 # Make JSON greppable
 brew "gron"
 # Post-modern modal text editor
@@ -126,8 +124,6 @@ brew "llama.cpp"
 brew "llmfit"
 # Package manager for the Lua programming language
 brew "luarocks"
-# Easily rename multiple files using your text editor
-brew "massren"
 # Drop-in less replacement — syntax highlighting, ANSI color passthrough
 brew "moor"
 # CLI for Mermaid library

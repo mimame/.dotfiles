@@ -6,9 +6,11 @@
 
 {
   environment.systemPackages = with pkgs.unstable; [
-    lua51Packages.jsregexp # JavaScript regular expressions for Lua
-    lua51Packages.lua # Lua interpreter
-    lua51Packages.luarocks # Lua package manager (for Neovim)
+    # Lua 5.1 is EOL upstream and the only consumer (Neovim) is commented out
+    # in programs/editors. Move to a per-project shell.nix (see below) if needed.
+    # lua51Packages.jsregexp # JavaScript regular expressions for Lua
+    # lua51Packages.lua # Lua interpreter
+    # lua51Packages.luarocks # Lua package manager (for Neovim)
     lua-language-server # Language server for Lua
     stylua # Lua formatter
   ];

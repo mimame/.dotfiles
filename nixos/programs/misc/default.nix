@@ -29,7 +29,6 @@
       gawk # GNU Awk
       glow # Markdown renderer (paging, reader mode)
       mdcat # Markdown renderer (inline, no paging)
-      grex # Generate regex from test cases
       gron # Make JSON greppable
       hexyl # Command-line hex viewer
       jaq # jq clone in Rust

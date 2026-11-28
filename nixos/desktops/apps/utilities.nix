@@ -14,7 +14,6 @@
     spicetify-cli # Customize Spotify client
     sqlitebrowser # SQLite database browser
     tridactyl-native # Keyboard interface for Firefox
-    unetbootin # Create bootable Live USB drives
     usbimager # Write compressed disk images to USB drives
     wev # Wayland event viewer
     wl-clipboard # Wayland clipboard utilities

@@ -394,7 +394,6 @@ alias g = git
 alias lg = lazygit
 alias tf = treefmt
 alias j = just
-alias pc = pre-commit
 alias ru = rustup
 alias cr = crystal
 alias nsp = nix-shell -p

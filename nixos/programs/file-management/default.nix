@@ -37,12 +37,10 @@
       fzf # Fuzzy finder
       gomi # Trash can for terminal
       lsd # ls with colors and icons
-      massren # Mass file renaming
       ripgrep # Fast recursive grep (regex)
       rnr # Rename files and directories
       scooter # Interactive find and replace
       trash-cli # Command-line trashcan
-      tre-command # tree with git awareness
       tree # Directory tree visualizer
     ]);
 }
