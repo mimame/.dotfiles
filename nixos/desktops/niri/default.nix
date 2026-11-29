@@ -88,7 +88,8 @@
 
     # No swayidle / idle-triggered suspend.
     # Suspend is manual — `systemctl suspend` or lid close / power key (logind).
-    # DMS timeouts are set to 0 in settings.json.
+    # Idle monitor power-off comes from the DMS IdleService (monitorTimeout in
+    # DankMaterialShell/settings.json); no idle lock by choice, `dms lock` stays manual.
   };
 
   environment.systemPackages = with pkgs; [
