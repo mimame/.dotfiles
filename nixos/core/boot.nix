@@ -87,6 +87,22 @@ _: {
       "net.core.wmem_max" = 16777216;
       "net.ipv4.tcp_rmem" = "4096 87380 16777216";
       "net.ipv4.tcp_wmem" = "4096 65536 16777216";
+
+      # Hang recovery
+      # WHY: a hard freeze can leave no kernel error in the journal and no way
+      # to intervene: keyboard dead, only the power button left.
+      # kernel.sysrq = 1 unlocks the Magic SysRq keys, so REISUB works next
+      # time (off by default). kernel.hardlockup_panic = 1 makes the NMI
+      # watchdog (active on this hardware) turn a silent CPU lockup into a
+      # panic, whose trace lands in the journal/pstore for the next boot.
+      # kernel.panic = 15 then reboots 15s after the panic instead of leaving
+      # the box hung forever. A full bus hang prints nothing regardless; the
+      # cost of trying is zero.
+      # Note: consoleLogLevel = 0 hides the panic text on the VT; the evidence
+      # is in the journal anyway.
+      "kernel.sysrq" = 1;
+      "kernel.hardlockup_panic" = 1;
+      "kernel.panic" = 15;
     };
 
     # Kernel boot parameters (host-specific overrides in hosts/*/boot.nix)
