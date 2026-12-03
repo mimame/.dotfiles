@@ -79,12 +79,12 @@
     };
   };
 
-  # Apptainer (Singularity): HPC container runtime
-  # WHY: Required for scientific computing workflows
+  # Apptainer (formerly Singularity): HPC container runtime
+  # WHY: Required for scientific computing workflows. SingularityCE is EOL
+  # upstream; apptainer uses user namespaces instead of SUID.
   programs.singularity = {
     enable = true;
-    enableFakeroot = true; # Unprivileged user namespaces
-    enableSuid = true; # SUID for older kernels
+    package = pkgs.apptainer;
   };
 
   environment.systemPackages =
