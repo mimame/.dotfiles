@@ -61,10 +61,9 @@ in
     # - Hardware video decode (lower CPU, better battery despite GPU use)
     # - Faster WebGL rendering for web apps
     # - Smoother scrolling on complex pages
-    (wrapNvidia (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {
-      ffmpegSupport = true; # Enable FFmpeg for video codec support
-      pipewireSupport = true; # Enable screen sharing via PipeWire
-    }) { }) "firefox" mozWayland)
+    # No overrides needed: buildMozillaMach defaults withFFmpeg and
+    # withPipewire (via Wayland+WebRTC) to true on Linux.
+    (wrapNvidia (pkgs.wrapFirefox pkgs.firefox-unwrapped { }) "firefox" mozWayland)
     (wrapNvidia pkgs.unstable.google-chrome "google-chrome-stable" electronWayland)
     (wrapNvidia (pkgs.unstable.vivaldi.override {
       proprietaryCodecs = true; # H.264, AAC support

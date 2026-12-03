@@ -206,8 +206,12 @@ in
   system.stateVersion = "24.11";
 
   # --- Manual Channel Upgrade (run when switching to a new NixOS release) ---
-  # sudo nix-channel --add https://nixos.org/channels/nixos-26.05 nixos
+  # sudo nix-channel --add https://nixos.org/channels/nixos-26.11 nixos
   # sudo nix-channel --update
   # sudo nix-channel --list
   # sudo nixos-rebuild switch --upgrade
+  #
+  # Trial a release candidate without touching the channel: evaluates the whole
+  # config against that branch. Repeat until green, then do the switch.
+  # nixos-rebuild dry-build -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.11.tar.gz
 }

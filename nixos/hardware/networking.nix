@@ -84,6 +84,9 @@
     avahi = {
       enable = true;
       openFirewall = true;
+      # The NSS mDNS resolver defaults to the minimal variant, which covers
+      # .local (all we use). Only custom /etc/mdns.allow domains would need
+      # services.avahi.nssmdnsFull.
       nssmdns4 = true;
       nssmdns6 = true;
     };

@@ -6,7 +6,11 @@
 { config, pkgs, ... }:
 {
   # Allow non-root users to mount FUSE filesystems
-  programs.fuse.userAllowOther = true;
+  # WHY enable: the module is opt-in; sshfs and rclone mounts need fusermount3.
+  programs.fuse = {
+    enable = true;
+    userAllowOther = true;
+  };
 
   environment.systemPackages =
     with pkgs;

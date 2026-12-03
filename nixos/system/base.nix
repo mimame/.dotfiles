@@ -90,29 +90,61 @@
     # Enable UDisks2 for storage device management
     udisks2.enable = true;
 
-    # TODO(26.11 / kmscon-10): Add Dracula palette (palette=custom) once kmscon
-    # ≥ 10.0.0 lands in nixpkgs and initial libseat bugs are resolved.
-    # 26.11 is the earliest stable release window to re-evaluate.
-    # Blockers: https://github.com/kmscon/kmscon/issues/404 (libseat race)
-    #           https://github.com/kmscon/kmscon/issues/403 (missing env vars)
+    # Dracula palette for the tty console (kmscon has no built-in Dracula
+    # preset, hence palette=custom with rgb triplets).
     # Starship prompt expects consistent ANSI colors across all terminals; the
     # fish OSC-escape fallback is a partial workaround.
+    # Known-open upstream bugs (login/seat only, not rendering):
+    # https://github.com/kmscon/kmscon/issues/404 (libseat race)
+    # https://github.com/kmscon/kmscon/issues/403 (missing env vars)
 
     kmscon = {
       enable = true;
-      extraConfig = ''
-        font-name=Maple Mono NL NF
-        font-size=16
-        xkb-repeat-delay=200
-        xkb-repeat-rate=40
-      '';
+      # config renders as kmscon.conf key=value lines; booleans are flags
+      # (hwaccel alone, no hwaccel if false).
+      config = {
+        font-name = "Maple Mono NL NF";
+        font-size = 16;
+        xkb-repeat-delay = 200;
+        xkb-repeat-rate = 40;
+        hwaccel = true;
+
+        # Dracula official terminal scheme.
+        palette = "custom";
+        palette-black = "33,34,44"; # 21222C
+        palette-red = "255,85,85"; # FF5555
+        palette-green = "80,250,123"; # 50FA7B
+        palette-yellow = "241,250,140"; # F1FA8C
+        palette-blue = "189,147,249"; # BD93F9
+        palette-magenta = "255,121,198"; # FF79C6
+        palette-cyan = "139,233,253"; # 8BE9FD
+        palette-light-grey = "248,248,242"; # F8F8F2
+        palette-dark-grey = "98,114,164"; # 6272A4
+        palette-light-red = "255,110,110"; # FF6E6E
+        palette-light-green = "105,255,148"; # 69FF94
+        palette-light-yellow = "255,255,165"; # FFFFA5
+        palette-light-blue = "214,172,255"; # D6ACFF
+        palette-light-magenta = "255,146,223"; # FF92DF
+        palette-light-cyan = "164,255,255"; # A4FFFF
+        palette-white = "255,255,255"; # FFFFFF
+        palette-foreground = "248,248,242"; # F8F8F2
+        palette-background = "40,42,54"; # 282A36
+      };
       extraOptions = "--term xterm-ghostty";
-      hwRender = true;
     };
   };
 
+  # The kmscon module asserts these prerequisites instead of setting them.
+  fonts.fontconfig.enable = true;
+  hardware.graphics.enable = true;
+
   # Set default locale to US English with UTF-8 encoding
   i18n.defaultLocale = "en_US.UTF-8";
+
+  # Export the XDG base directories as environment variables.
+  # WHY: some apps only honor the spec when they actually see XDG_*_HOME set;
+  # otherwise they drop state in $HOME.
+  xdg.directories.enable = true;
 
   # Always enable the shell system-wide
   # Otherwise it won't source the necessary files
@@ -138,7 +170,12 @@
 
   security = {
     # Policy that allows unprivileged processes to speak to privileged processes
-    polkit.enable = true;
+    polkit = {
+      enable = true;
+      # The pkexec setuid wrapper is opt-in; keep it so pkexec still works
+      # as the terminal fallback for polkit prompts.
+      enablePkexecWrapper = true;
+    };
 
     # Security: sudo configuration
     #

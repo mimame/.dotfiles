@@ -13,6 +13,9 @@ _: {
       systemd-boot = {
         enable = true;
         memtest86.enable = true;
+        # Automatic Boot Assessment: a generation that fails to reach
+        # boot-complete.target within its tries is skipped on the next boot.
+        bootCounting.enable = true;
       };
       efi = {
         canTouchEfiVariables = true;

@@ -81,6 +81,10 @@
   };
 
   nix = {
+    # Auto-delete build logs older than this (systemd.time span). Without it
+    # they pile up under /var/log/nix indefinitely.
+    buildLogRetention = "30d";
+
     # Build Priority and Resource Limits
     # Slower builds, but reliable and allows comfortable use in the background
     daemonCPUSchedPolicy = "idle";
