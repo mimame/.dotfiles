@@ -14,7 +14,7 @@
 
 {
   environment.systemPackages = with pkgs.unstable; [
-    (texlive.combined.scheme-medium.withPackages (
+    (texliveMedium.withPackages (
       ps: with ps; [
         latexmk # Build orchestration (the standard .tex → pdf workflow)
         latexindent # Indentation-aware source beautifier

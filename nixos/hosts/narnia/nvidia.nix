@@ -94,5 +94,5 @@
     };
   };
 
-  environment.systemPackages = [ pkgs.unstable.nvtop ];
+  environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
 }
