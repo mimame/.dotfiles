@@ -5,10 +5,29 @@
 # ----------------------------------------------------------------------------
 { pkgs, ... }:
 {
-  programs.dux-shell = {
-    enable = true;
-    package = pkgs.unstable.dux-shell;
-    quickshell.package = pkgs.unstable.quickshell;
+  # dux-calendar and dux-files as modules instead of bare packages: each gets the
+  # user unit tied to graphical-session.target. All pinned to unstable so a
+  # single quickshell ends up in the closure.
+  programs = {
+    dux-shell = {
+      enable = true;
+      package = pkgs.unstable.dux-shell;
+      quickshell.package = pkgs.unstable.quickshell;
+    };
+
+    dux-calendar = {
+      enable = true;
+      package = pkgs.unstable.dux-calendar;
+      quickshell.package = pkgs.unstable.quickshell;
+      systemd.enable = true;
+    };
+
+    dux-files = {
+      enable = true;
+      package = pkgs.unstable.dux-files;
+      systemd.enable = true;
+      portal.enable = true;
+    };
   };
 
   # Self-healing configuration for Dux Shell
@@ -40,8 +59,8 @@
   # line changes nothing functionally; doctor reverts to "Cannot verify".
   environment.systemPackages = with pkgs; [
     # --- Dux Labs apps (Quickshell-based, pair with dux-shell) ---
-    unstable.dux-calendar # Local/Google/Microsoft/CalDAV calendar app
-    unstable.dux-files # File manager for Wayland built with Quickshell and Go
+    # dux-calendar and dux-files moved to their own modules above, which install
+    # the same packages.
     unstable.dux-search # Filesystem search with fuzzy matching
 
     # --- dms doctor requirements ---

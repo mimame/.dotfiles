@@ -21,6 +21,9 @@
       "gnome" # Required for Niri screencasting
       "gtk"
     ];
+    # Dux Files answers open/save dialogs (programs.dux-files.portal.enable
+    # registers the backend). Screencasting and the rest stay on GNOME/gtk.
+    "org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
   };
 
   # ----------------------------------------------------------------------------
