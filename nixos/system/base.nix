@@ -1,4 +1,9 @@
-{ pkgs, username, ... }:
+{
+  pkgs,
+  username,
+  config,
+  ...
+}:
 {
 
   # Swap strategy: disk-backed swap partition + zswap compression cache.
@@ -7,10 +12,20 @@
   # (zram deliberately NOT used: RAM-only, incompatible with hibernation —
   # full rationale in hosts/narnia/boot.nix.)
 
-  # Enable systemd-oomd. It monitors Pressure Stall Information (PSI) to
-  # identify and terminate processes causing extreme memory pressure
-  # (e.g., memory leaks) before the kernel locks up.
-  systemd.oomd.enable = true;
+  # OOM handling: nohang, not systemd-oomd. oomd only acts on slices that opt
+  # in (enableRootSlice/enableSystemSlice/enableUserSlices, all false here), and
+  # it SIGKILLs whole cgroups — under user@.service that takes the session with
+  # it. nohang kills per process, SIGTERM first, and the `desktop` config is
+  # tuned for interactive workloads. One OOM daemon, not two.
+  systemd.oomd.enable = false;
+  services.nohang.enable = true;
+
+  # Refuse to switch into a generation whose systemd version differs from the
+  # running one: restarting PID 1's companion mid-session leaves stale units.
+  # Reboot instead (nixos-rebuild boot), or override with NIXOS_NO_CHECK=1.
+  system.switch.inhibitors = {
+    systemd = config.systemd.package.version;
+  };
 
   # Optimize shutdown responsiveness.
   # Reduces the default 90s "stop job" timeout to 10s. This prevents the
