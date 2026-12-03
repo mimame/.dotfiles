@@ -12,6 +12,12 @@
     userAllowOther = true;
   };
 
+  # S.M.A.R.T. daemon: smartmontools was installed but nothing polled the
+  # drives. Chosen over services.nvme-rs (new in 26.11): smartd covers NVMe too,
+  # autodetects devices, and warns without extra setup, while nvme-rs has only an
+  # SMTP option to notify, and no mail here to send through.
+  services.smartd.enable = true;
+
   environment.systemPackages =
     with pkgs;
     [
