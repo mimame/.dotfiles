@@ -35,7 +35,10 @@ let
 
     # Unstable Source
     # Used to import modules or packages from unstable.
-    unstableSrc = fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
+    # Channel tarball, not the GitHub archive: smaller download, IPv6, and the
+    # response carries an immutable redirect to the exact commit. Still branch
+    # head (unpinned), so `pkgs.unstable` can move between evaluations.
+    unstableSrc = fetchTarball "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
   };
 in
 shared // hostVars // { inherit hostname; }

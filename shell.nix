@@ -1,5 +1,5 @@
 {
-  pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") { },
+  pkgs ? import (fetchTarball "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst") { },
 }:
 
 pkgs.mkShell {
