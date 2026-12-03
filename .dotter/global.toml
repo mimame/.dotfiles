@@ -43,7 +43,6 @@ kitty = { target = "~/.config/kitty", type = "symbolic" }
 lazygit = { target = "~/.config/lazygit", type = "symbolic" }
 navi = "~/.config/navi"
 nushell = { target = "~/.config/nushell", type = "symbolic" }
-opencode = "~/.config/opencode"
 ptpython = "~/.config/ptpython"
 pueue = { target = "~/.config/pueue", type = "symbolic" }
 ripgrep = "~/.config/ripgrep"
@@ -72,8 +71,8 @@ depends = [ "default" ]
 
 [nixos.files]
 borgmatic = "~/.config/borgmatic"
-danksearch = "~/.config/danksearch"
-DankMaterialShell = "~/.config/DankMaterialShell"
+dsearch = "~/.config/dsearch"
+dms = "~/.config/dms"
 mimeapps = "~/.config/mimeapps"
 newsboat = "~/.config/newsboat"
 niri = "~/.config/niri"

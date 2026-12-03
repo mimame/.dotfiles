@@ -1,7 +1,7 @@
 # DankSearch Configuration
-# See https://github.com/AvengeMedia/danksearch for documentation
+# See https://github.com/duxlabs-dev/dux-search for documentation
 
-index_path = "/home/mimame/.cache/danksearch/index"
+index_path = "/home/mimame/.cache/dsearch/index"
 listen_addr = ":43654"
 max_file_bytes = 2097152
 worker_count = 6

@@ -1,7 +1,7 @@
 {
   "currentThemeName": "custom",
   "currentThemeCategory": "registry",
-  "customThemeFile": "/home/mimame/.config/DankMaterialShell/themes/dracula/theme.json",
+  "customThemeFile": "/home/mimame/.config/dms/themes/dracula/theme.json",
   "runUserMatugenTemplates": false,
   "clockFormat": "24h",
   "windSpeedUnit": "m/s",

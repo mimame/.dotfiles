@@ -18,7 +18,7 @@ indent_size = 4
 trim_trailing_whitespace = false
 
 # App-managed settings — must not be touched on save (see treefmt.toml excludes)
-[{DankMaterialShell,devdocs}/*.json]
+[{dms,devdocs}/*.json]
 insert_final_newline = unset
 trim_trailing_whitespace = unset
 

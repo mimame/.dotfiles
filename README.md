@@ -75,7 +75,7 @@ This curated selection empowers a focused, efficient, and enjoyable workflow. Al
 ## Windows Management
 
 - [niri](https://github.com/YaLTeR/niri): A scrollable-tiling Wayland compositor focused on ergonomics.
-- [dms (DankMaterialShell)](https://github.com/DankMaterialShell/dms): Integrated bar, launcher, and system controls for a modern desktop experience.
+- [Dux Shell (dms)](https://github.com/duxlabs-dev/dux-shell): Integrated bar, launcher, and system controls for a modern desktop experience.
 
 ## Files Management
 

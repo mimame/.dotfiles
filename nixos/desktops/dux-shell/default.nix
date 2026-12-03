@@ -2,14 +2,12 @@
 # Dux Shell Configuration
 #
 # Dux Shell for Niri, with self-healing.
-# WHY programs.dms-shell + pkgs.unstable, not programs.dux-shell: stable 26.05
-#   lacks the dux-shell option; the rename only exists on unstable.
 # ----------------------------------------------------------------------------
 { pkgs, ... }:
 {
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
-    package = pkgs.unstable.dms-shell;
+    package = pkgs.unstable.dux-shell;
     quickshell.package = pkgs.unstable.quickshell;
   };
 
@@ -18,6 +16,9 @@
   # - NixOS switches (service restarts)
   # - Input device changes (evdev errors)
   # Systemd automatically restarts it with a 3s delay for D-Bus/Portals to settle
+  # WHY "dms": the option is programs.dux-shell but the systemd user unit is
+  # dms.service. An override under the name "dux-shell" would configure a unit
+  # that does not exist.
   systemd.user.services.dms = {
     serviceConfig = {
       Restart = "always";
@@ -41,7 +42,7 @@
     # --- Dux Labs apps (Quickshell-based, pair with dux-shell) ---
     unstable.dux-calendar # Local/Google/Microsoft/CalDAV calendar app
     unstable.dux-files # File manager for Wayland built with Quickshell and Go
-    unstable.dux-search # Filesystem search with fuzzy matching; replaces dsearch, renamed in the Dux 2.x rebrand
+    unstable.dux-search # Filesystem search with fuzzy matching
 
     # --- dms doctor requirements ---
     unstable.adw-gtk3 # GTK3 dynamic theming; without it DMS falls back to a global CSS override
