@@ -30,7 +30,6 @@
 --max-columns-preview
 
 # --- File Filtering ---
-# (Note: --ignore-file is usually passed via alias/function to point to fd/ignore)
 --glob=!.git/*
 
 # --- Custom Types ---

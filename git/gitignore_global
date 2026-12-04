@@ -3,7 +3,6 @@
 ..*
 
 # --- Common Patterns ---
-*.log
 *.tmp
 *.bak
 .env
@@ -93,8 +92,9 @@ __pycache__/
 *$py.class
 .venv/
 venv/
-ENV/
-env/
+# `env/` and `ENV/` left out: both collide with tracked source (nixpkgs
+# pkgs/test/.../env, zig lib/libc/musl/src/env). Repos that really build a
+# virtualenv there declare it in their own .gitignore.
 .pytest_cache/
 .tox/
 .nox/
@@ -129,11 +129,6 @@ result
 vendor/bundle/
 db/*.sqlite3
 log/*.log
-tmp/
-
-# Go
-bin/
-pkg/
 
 # --- Tools and Utilities ---
 # Tags
@@ -152,8 +147,6 @@ cscope.in.out
 cscope.po.out
 
 # Patches
-*.patch
-*.diff
 *.orig
 *.rej
 

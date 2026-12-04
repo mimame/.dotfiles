@@ -1,0 +1,250 @@
+# Shared ignore rules. fd reads it as $XDG_CONFIG_HOME/fd/ignore, and rg,
+# television and everything else on the ignore crate read it as ~/.ignore.
+#
+# Rules are unanchored: they apply wherever fd searches, not only in $HOME.
+# A leading slash anchors to the search root, never to $HOME, so a rule here
+# always reaches inside projects, and a project cannot undo it from its own
+# .gitignore: only a .ignore next to the search root overrides a parent one.
+# That is the trade-off for having one file: keep only names that are generated
+# output everywhere, and leave out names that legitimately hold committed code
+# (`tmp`, `node`, `dist`, `vendor`).
+#
+# Reference for the ecosystem lists: github/gitignore.
+
+# ==============================================================================
+# Whitelist (Allow searching inside these directories)
+# ==============================================================================
+!.config
+!.config/**/.*
+!.config/.*
+!.dotfiles
+!.dotfiles/**/.*
+!.dotfiles/.*
+
+# ==============================================================================
+# Editors & IDEs
+# ==============================================================================
+.config/Code - OSS
+.config/zed/copilot
+.emacs.d
+.idea
+.spacemacs
+.vscode/extensions
+.vscode-oss
+.Rproj.user
+.history
+*.swp
+*.swo
+
+# ==============================================================================
+# Build output (generated everywhere, never edited by hand)
+# ==============================================================================
+_build
+build
+build-temp-*
+cmake-build-*
+CMakeFiles
+target
+zig-cache
+zig-out
+tags
+result
+mason
+
+# ==============================================================================
+# Version control
+# ==============================================================================
+.git
+.hg
+.svn
+
+# ==============================================================================
+# JavaScript / TypeScript
+# ==============================================================================
+.node
+.npm
+.yarn
+node_modules
+.next
+.nuxt
+.nitro
+.svelte-kit
+.output
+.turbo
+.parcel-cache
+.vite
+pnpm-store
+.pnpm
+.bun
+.sass-cache
+
+# ==============================================================================
+# Python
+# ==============================================================================
+*conda*/*
+*mamba*/*
+miniconda3
+anaconda3
+miniforge3
+mambaforge
+.conda
+.ipynb_checkpoints
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.tox
+.eggs
+*.egg-info
+.poetry
+.venv
+venv
+.virtualenvs
+.pixi
+__pycache__
+
+# ==============================================================================
+# Rust
+# ==============================================================================
+.cargo
+.rustup
+
+# ==============================================================================
+# Go
+# ==============================================================================
+.gomi
+go/pkg/mod
+
+# ==============================================================================
+# JVM
+# ==============================================================================
+.jd
+.gradle
+.m2
+
+# ==============================================================================
+# Haskell
+# ==============================================================================
+.cabal
+.stack-work
+dist-newstyle
+
+# ==============================================================================
+# Ruby
+# ==============================================================================
+.bundle
+.gem
+
+# ==============================================================================
+# Dart / Flutter
+# ==============================================================================
+.dart_tool
+
+# ==============================================================================
+# Crystal
+# ==============================================================================
+.shards
+
+# ==============================================================================
+# Nim
+# ==============================================================================
+.choosenim
+.nimble
+nimcache
+nimblecache
+
+# ==============================================================================
+# OCaml
+# ==============================================================================
+.cpam
+.opam
+_opam
+
+# ==============================================================================
+# Julia
+# ==============================================================================
+.julia
+
+# ==============================================================================
+# Lisp / Scheme
+# ==============================================================================
+.racket
+
+# ==============================================================================
+# Lua
+# ==============================================================================
+luvit-meta
+
+# ==============================================================================
+# Perl
+# ==============================================================================
+perl5
+
+# ==============================================================================
+# R
+# ==============================================================================
+x86_64-pc-linux-gnu-library
+
+# ==============================================================================
+# Version managers
+# ==============================================================================
+.mise
+
+# ==============================================================================
+# Secrets: never a search result, often a plain file
+# ==============================================================================
+.env
+.env.local
+!.env.example
+
+# ==============================================================================
+# Home application data
+# ==============================================================================
+# Only meaningful in $HOME, but unanchored: a project that keeps its own
+# `.aws` or `.docker` directory is hidden from the search too.
+.aws
+.azure
+.kube
+.terraform
+.vagrant.d
+.direnv
+.docker
+.floop
+.gnupg
+.ssh
+.mason
+.jupyter
+.local/lib
+.local/pipx
+.local/share
+.local/state
+.pylint.d
+.ropeproject
+.snakemake
+.rye
+.cache
+.thumbnails
+.trash
+.Trash
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+
+# ==============================================================================
+# Home application data with a known fat subpath
+# ==============================================================================
+.3T
+.android
+.anydesk
+.BOINC*
+.config/google-chrome
+.config/Microsoft
+.config/microsoft-edge*
+.config/slack
+.config/vivaldi
+.config/Code - OSS/User/History
+.mozilla
+.obsidian
+.thunderbird
+.wine
+.zotero
