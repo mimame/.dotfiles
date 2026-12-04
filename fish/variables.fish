@@ -222,6 +222,14 @@ end
 # Set colors for bat pager
 set -gx BAT_THEME Dracula
 
+# Set fd as the default source for fzf (used by tmux-fzf and any CLI that shells out to fzf).
+# Excluded folders live in fd/ignore, not here.
+set -gx FZF_DEFAULT_COMMAND 'fd --type file'
+
+# Dracula colors for fzf. Single line on purpose: systemd refuses to import
+# environment values containing newlines.
+set -gx FZF_DEFAULT_OPTS '--reverse --color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9 --color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9 --color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6 --color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4 --bind "tab:down,shift-tab:up,change:top,ctrl-j:toggle+down,ctrl-k:toggle+up,ctrl-a:select-all,ctrl-d:deselect-all,ctrl-t:top,ctrl-o:execute($EDITOR {} < /dev/tty > /dev/tty 2>&1)+abort"'
+
 # Set default web browser to Firefox if available
 if command -q firefox
     set -gx BROWSER firefox
