@@ -42,8 +42,6 @@ brew "dua-cli"
 brew "duckdb"
 # Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
-# Backs up your work automatically via Git commits
-brew "dura"
 # More intuitive version of du in rust
 brew "dust"
 # Run arbitrary commands when files change
