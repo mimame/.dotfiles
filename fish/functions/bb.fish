@@ -29,7 +29,7 @@ function bb --description "Interactively navigate up the directory tree"
     # Determine preview command
     set -l preview_cmd "ls -la --color=always"
     if type -q eza
-        set preview_cmd "eza --all --color=always --sort .name --classify --git --icons"
+        set preview_cmd "eza --all --color=always --sort .name --classify --git --icons=always"
     end
 
     # Use television to select a directory

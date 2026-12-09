@@ -1,5 +1,5 @@
 # Interactive navigate up the directory tree
-def bb [start_path: path = "."] {
+def --env bb [start_path: path = "."] {
     if (which tv | is-empty) {
         print "Error: television is not installed."
         return
@@ -16,7 +16,7 @@ def bb [start_path: path = "."] {
         $dirs = ($dirs | append $current)
     }
 
-    let preview_cmd = "eza --all --color=always --sort .name --classify --git --icons {}"
+    let preview_cmd = "eza --all --color=always --sort .name --classify --git --icons=always {}"
     let final_dir = ($dirs | str join "\n" | tv --preview-command $preview_cmd | str trim)
 
     if ($final_dir | is-not-empty) and ($final_dir | path exists) {
