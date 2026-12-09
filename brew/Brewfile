@@ -1,3 +1,5 @@
+# Upstream tap for iwe
+tap "iwe-org/iwe"
 # Upstream-recommended macOS tap for pay-respects
 tap "timescam/tap"
 # Static checker for GitHub Actions workflow files
@@ -28,6 +30,8 @@ brew "zstd"
 brew "commitlint"
 # Structural diff tool, git's diff.tool
 brew "difftastic"
+# Clean Markdown extraction from HTML (obsidian defuddle skill)
+brew "defuddle"
 # Load/unload environment variables based on $PWD
 brew "direnv"
 # Pack, ship and run any application as a lightweight container
@@ -98,6 +102,8 @@ brew "hurl"
 brew "hyperfine"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Markdown knowledge base you and your AI agent work on together
+brew "iwe"
 # JQ clone focussed on correctness, speed, and simplicity
 brew "jaq"
 # JSON CLI output tool
@@ -130,6 +136,8 @@ brew "mermaid-cli"
 brew "micro"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Fast and minimal text editor
+brew "mitos"
 # Run LLMs with MLX
 brew "mlx-lm"
 # Remote terminal application
@@ -144,6 +152,8 @@ brew "ncdu"
 brew "neovim"
 # Command-line tool to format Nix language code
 brew "nixfmt"
+# JavaScript runtime; agents use npx for CLIs not in brew
+brew "node"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
 # Command-line Git information tool
