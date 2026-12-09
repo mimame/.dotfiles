@@ -26,7 +26,7 @@ abbr tree 'erd --layout inverted --human'
 
 # Enhanced ls with eza
 if command -q eza
-    alias l 'eza --sort .name --color=always --long --links --group --git --icons --classify --extended --ignore-glob=node_modules --all --hyperlink=auto'
+    alias l 'eza --sort .name --color=always --long --links --group --smart-group --git --icons=always --classify=always --extended --color-scale=size --ignore-glob=node_modules,.git,dist,target,.venv --all --hyperlink=auto'
     alias ls l
 else
     alias l 'ls -lah'
