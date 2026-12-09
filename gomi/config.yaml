@@ -39,7 +39,7 @@ ui:
     syntax_highlight: true
     colorscheme: dracula
     # directory_command: ls -GF -1 -A --color=always
-    directory_command: eza --sort .name --color=always --long --links --group --git --icons --classify --extended --all --hyperlink
+    directory_command: eza --sort .name --color=always --long --links --group --git --icons=always --classify=always --all --hyperlink=auto
   paginator_type: dots
 history:
   include:
