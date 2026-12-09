@@ -19,7 +19,6 @@ repos:
       - id: check-json
       - id: check-toml
       - id: check-yaml
-      - id: check-xml
       - id: mixed-line-ending
       - id: check-symlinks
       - id: check-merge-conflict
