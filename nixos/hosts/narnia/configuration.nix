@@ -183,7 +183,7 @@ in
       text = ''
         # Guard: /run/current-system doesn't exist yet during early boot.
         if [ -L /run/current-system ]; then
-          ${pkgs.unstable.dix}/bin/dix diff /run/current-system "$systemConfig" || true
+          ${pkgs.unstable.dix}/bin/dix --color=always diff /run/current-system "$systemConfig" || true
         fi
       '';
     };
