@@ -84,6 +84,8 @@ brew "golangci-lint"
 brew "gomi"
 # CLI for Drive, Gmail, Calendar, Sheets, Docs, Chat, Admin, and more
 brew "googleworkspace-cli"
+# Multi protocol download manager
+brew "gopeed"
 # Make JSON greppable
 brew "gron"
 # Post-modern modal text editor
