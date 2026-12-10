@@ -93,8 +93,6 @@
   caa = commit --all --amend
   can = commit --amend --no-edit
   # Create a dated WIP commit using Fish shell
-  cd  = !fish -c 'git commit -m (date +%y.%m.%d).(string sub -l 2 (env LC_ALL=C date +%a))'
-  cdr = !fish -c git_cd
   ce  = commit --allow-empty
   cem = commit --allow-empty --message
   cf  = commit --fixup
