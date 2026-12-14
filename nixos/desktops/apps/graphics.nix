@@ -7,5 +7,6 @@
     slurp # Select a region in a Wayland compositor
     swappy # Snapshot and edit tool for Wayland
     inkscape # Vector graphics editor
+    simple-scan # Document scanner (SANE front-end for the Brother)
   ];
 }
