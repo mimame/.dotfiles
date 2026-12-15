@@ -1,0 +1,146 @@
+#!/usr/bin/env fish
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Based on src/simple-scan-postprocessing.sh in GNOME Simple Scan,
+# (c) 2022 Alexander Vogt. Adapted to fish and improved over it:
+# saved images go through ocrmypdf directly instead of being skipped
+# (upstream warns that ImageMagick wrapping transcodes images), ocrmypdf
+# runs in place so a failed OCR never leaves a half-written PDF, and
+# every run reports to the journal (journalctl -t simple-scan) plus a
+# desktop notification on failure.
+#
+# Two invocation forms, and the asymmetry is deliberate:
+#   script file.[pdf|jpg|jpeg|png|webp]
+#     Standalone use. The file type is inferred from the extension, the
+#     original is always kept, and languages default to fra+spa+eng.
+#     No mime type to write by hand.
+#   script mime-type keep-original file [arguments]
+#     Not a human interface: this is the fixed contract from
+#     postprocessor.vala, which spawns {script, mime, keep-original,
+#     file, arguments} verbatim. The order cannot change; the app also
+#     knows the real content type, better than any extension guess.
+# For images the image file itself is the original, so keep-original
+# governs whether it survives alongside the generated PDF.
+
+if not set -q argv[1]
+    echo "usage: script file.pdf   (standalone)  |  script mime keep file args   (simple-scan protocol)" >&2
+    exit 1
+end
+
+set -l ocrmypdf_bin (command -v ocrmypdf)
+if test -z "$ocrmypdf_bin"
+    echo "ocrmypdf not found in PATH" >&2
+    logger -t simple-scan -- "ocrmypdf missing, postprocessing aborted"
+    exit 1
+end
+
+function report
+    # Always to the journal; notify-send only if a desktop is reachable
+    set -l level $argv[1]
+    set -l msg $argv[2..-1]
+    logger -t simple-scan -- "$level: $msg"
+    if test "$level" = error
+        command -v notify-send >/dev/null 2>&1
+        and notify-send "Simple Scan OCR" "$msg"
+    end
+end
+
+set -l mime_type ''
+set -l keep_original ''
+set -l target ''
+set -l args
+
+if test (count $argv) -eq 1
+    switch (string lower -- $argv[1])
+        case '*.pdf'
+            set mime_type application/pdf
+        case '*.jpg' '*.jpeg'
+            set mime_type image/jpeg
+        case '*.png'
+            set mime_type image/png
+        case '*.webp'
+            set mime_type image/webp
+        case '*'
+            report error "unsupported file type: $argv[1]"
+            exit 1
+    end
+    set keep_original true
+    set target $argv[1]
+    # simple-scan passes extra arguments as ONE string; standalone mode
+    # substitutes the usual dconf default
+    set args -l fra+spa+eng
+else if test (count $argv) -eq 2
+    report error "mime and keep come as arguments only in the simple-scan protocol; standalone takes just the file"
+    exit 1
+else
+    set mime_type $argv[1]
+    set keep_original $argv[2]
+    set target $argv[3]
+    if test (count $argv) -ge 4
+        set args (string split ' ' -- $argv[4] | string match -rv -- '^$')
+    end
+end
+
+# An explicit text mode from dconf/standalone wins over the default.
+# --skip-text is the default because re-OCRing the same raster yields
+# identical text (measured on a real scan): bad OCR is fixed by scanning
+# better, not by re-running the engine, and force-ocr rasterizes and
+# inflates the file for the same result. Flip condition: if a re-run
+# that should redo work finishes suspiciously fast, the assumption that
+# inputs are fresh rasters has died; use -m redo in arguments then.
+set -l explicit_mode false
+for tok in $args
+    switch $tok
+        case -m --skip-text --redo-ocr --force-ocr
+            set explicit_mode true
+    end
+end
+if test "$explicit_mode" = false
+    set args $args --skip-text
+end
+
+switch $mime_type
+    case application/pdf
+        if test "$keep_original" = "true"
+            # --backup=numbered: a rescanned same-name document does not
+            # silently destroy the previous _orig copy
+            set -l source (string replace -r '\.([^.]+)$' '_orig.\1' -- $target)
+            cp --backup=numbered -- $target $source
+        end
+        # In place: ocrmypdf replaces the file only on success
+        $ocrmypdf_bin $args -- $target $target
+        set -l st $status
+        if test $st -ne 0
+            report error "OCR failed on $target (exit $st), file untouched"
+            exit $st
+        end
+        report info "OCR done on $target"
+
+    case image/jpeg image/png image/webp
+        # ocrmypdf needs a resolution when the image lacks DPI metadata;
+        # matches simple-scan's text-dpi default, overridable via arguments
+        if not contains -- --image-dpi $args
+            set args $args --image-dpi 300
+        end
+        set -l pdf (string replace -r '\.[^.]+$' '.pdf' -- $target)
+        set -l pdf_existed false
+        test -e $pdf
+        and set pdf_existed true
+        # ocrmypdf takes raster images directly and wraps them itself
+        $ocrmypdf_bin $args -- $target $pdf
+        set -l st $status
+        if test $st -ne 0
+            if test "$pdf_existed" = false
+                rm -f -- $pdf
+            end
+            report error "image OCR failed on $target (exit $st)"
+            exit $st
+        end
+        if test "$keep_original" != "true"
+            rm -- $target
+        end
+        report info "image OCR done: $target -> $pdf"
+
+    case '*'
+        report error "unsupported mime-type \"$mime_type\" for $target"
+        exit 1
+end
