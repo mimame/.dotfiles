@@ -41,5 +41,6 @@
     # --- Document Utilities ---
     ghostscript # PostScript and PDF interpreter
     tesseract5 # OCR engine
+    ocrmypdf # OCR text layer for scanned PDFs (simple-scan postprocessing)
   ];
 }

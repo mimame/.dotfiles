@@ -10,6 +10,7 @@
 # ----------------------------------------------------------------------------
 {
   pkgs,
+  username,
   ...
 }:
 let
@@ -90,6 +91,14 @@ in
               monospace-font-name = "Maple Mono NL NF 13";
             };
             "org/gnome/desktop/wm/preferences".theme = themeName;
+            # Hidden keys: no UI in simple-scan, set here for declarativity.
+            # OCR postprocessing script lives in dotfiles bin/ (linked to ~/.bin)
+            "org/gnome/simple-scan" = {
+              postproc-enabled = true;
+              postproc-script = "/home/${username}/.bin/simple-scan-postprocess-ocr";
+              postproc-arguments = "-l fra+spa+eng";
+              postproc-keep-original = true;
+            };
           };
         }
       ];
