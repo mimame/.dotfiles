@@ -38,6 +38,7 @@
       gomi # Trash can for terminal
       lsd # ls with colors and icons
       ripgrep # Fast recursive grep (regex)
+      ripgrep-all # ripgrep + PDF/Office/archive/sqlite adapters (rga)
       rnr # Rename files and directories
       scooter # Interactive find and replace
       trash-cli # Command-line trashcan

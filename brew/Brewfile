@@ -184,6 +184,8 @@ brew "r"
 brew "restic"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# ripgrep wrapper that also searches PDFs, Office docs, archives and sqlite
+brew "ripgrep-all"
 # Prevent committing secret keys into your source code
 brew "ripsecrets"
 # Utility that provides fast incremental file transfer
