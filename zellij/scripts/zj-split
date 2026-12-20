@@ -1,0 +1,68 @@
+#!/bin/sh
+# Split that keeps the remote session of the origin pane.
+#
+# Zellij keybindings cannot branch, so the decision lives here: the key runs this
+# script through Run, and ZELLIJ_ORIGIN_PANE_ID says which pane it was pressed in.
+
+set -uf
+
+direction="${1:-down}"
+
+json_tool=$(command -v jaq || command -v jq) || {
+  echo "zj-split: neither jaq nor jq is on PATH" >&2
+  exit 1
+}
+
+listing=$(mktemp)
+trap 'rm -f "$listing"' EXIT INT TERM
+
+zellij action list-panes -a -j >"$listing" 2>/dev/null || {
+  echo "zj-split: no reachable zellij session" >&2
+  exit 1
+}
+
+origin=${ZELLIJ_ORIGIN_PANE_ID:-${ZELLIJ_PANE_ID:-}}
+
+# The environment id arrives as "terminal_7" or "plugin_7", and ZELLIJ_PANE_ID as a
+# bare integer. Ids repeat across types, so a prefixed origin must also match type.
+row() {
+  "$json_tool" -r --arg origin "$origin" '
+        ($origin | sub("^(terminal_|plugin_)"; "")) as $bare |
+        map(
+            . as $p
+            | (if $p.is_plugin then "plugin_" else "terminal_" end) as $pre
+            | select((($p.id | tostring) == $bare)
+                     and ($origin == $bare or ($origin | startswith($pre))))
+        )
+        | .[0] // empty
+    ' "$listing"
+}
+
+# Two fields are checked: the command zellij started the pane with, and the
+# foreground process the shell integration reports.
+remote=$(row | "$json_tool" -r '
+    [(.pane_command // empty), (.command_state.running // empty)] | .[]
+' | awk '{
+    found = 0
+    for (i = 1; i <= NF; i++) {
+        name = $i
+        sub(/.*\//, "", name)
+        if (name == "ssh" || name == "mosh") { found = 1 }
+    }
+    if (found) { print; exit }
+}')
+
+if [ -n "$remote" ]; then
+  set -- $remote
+  zellij action new-pane -d "$direction" -- "$@" || zellij action new-pane -- "$@" || exit 1
+  exit 0
+fi
+
+cwd=$(row | "$json_tool" -r '.pane_cwd // empty')
+
+if [ -n "$cwd" ]; then
+  zellij action new-pane -d "$direction" --cwd "$cwd" || zellij action new-pane -d "$direction" || exit 1
+  exit 0
+fi
+
+zellij action new-pane -d "$direction"
