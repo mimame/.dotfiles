@@ -13,6 +13,10 @@ _: {
       systemd-boot = {
         enable = true;
         memtest86.enable = true;
+        # The ESP is 512 MB; each generation writes a ~60 MB kernel+initrd
+        # pair. Without a limit the partition fills and switch dies at the
+        # bootloader step.
+        configurationLimit = 4;
         # Automatic Boot Assessment: a generation that fails to reach
         # boot-complete.target within its tries is skipped on the next boot.
         bootCounting.enable = true;
