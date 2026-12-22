@@ -16,6 +16,7 @@ pkgs.mkShell {
     nixfmt
     fish
     shfmt
+    shellcheck
     stylua
     taplo
     jaq

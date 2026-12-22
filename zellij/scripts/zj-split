@@ -26,6 +26,8 @@ origin=${ZELLIJ_ORIGIN_PANE_ID:-${ZELLIJ_PANE_ID:-}}
 # The environment id arrives as "terminal_7" or "plugin_7", and ZELLIJ_PANE_ID as a
 # bare integer. Ids repeat across types, so a prefixed origin must also match type.
 row() {
+  # The $-vars inside the program below belong to jq, not to the shell.
+  # shellcheck disable=SC2016
   "$json_tool" -r --arg origin "$origin" '
         ($origin | sub("^(terminal_|plugin_)"; "")) as $bare |
         map(
@@ -53,6 +55,8 @@ remote=$(row | "$json_tool" -r '
 }')
 
 if [ -n "$remote" ]; then
+  # Split the recorded command into words on purpose: it is one argv list.
+  # shellcheck disable=SC2086
   set -- $remote
   zellij action new-pane -d "$direction" -- "$@" || zellij action new-pane -- "$@" || exit 1
   exit 0

@@ -28,6 +28,7 @@
     actionlint # GitHub Actions workflow linter
     commitlint # Conventional commit message linter
     golangci-lint # Go comprehensive linter
+    shellcheck # Shell script static analysis (prek hook)
     statix # Nix linter and anti-pattern finder
 
     # Security

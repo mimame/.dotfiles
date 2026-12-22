@@ -91,6 +91,15 @@ repos:
         files: \.go$
         pass_filenames: false
 
+      # Shell static analysis for POSIX sh scripts. Named files mirror the
+      # treefmt shfmt include list: bin/ also holds fish scripts without a
+      # suffix. Strict severity; intentional splits carry inline disables.
+      - id: shellcheck
+        name: shellcheck
+        language: system
+        entry: shellcheck
+        files: \.sh$|^bin/ssh-signing-wrapper$|^tmux/scripts/|^zellij/scripts/
+
       # Fast secret scanning for generic high-entropy strings.
       - id: ripsecrets
         name: ripsecrets
