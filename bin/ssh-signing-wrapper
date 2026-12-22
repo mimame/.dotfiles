@@ -1,35 +1,46 @@
-#!/usr/bin/env fish
-# ssh-keygen wrapper for git commit signing that explicitly sets SSH_AUTH_SOCK
-# This ensures git can find the ssh-agent even when spawned from Node.js apps
-# or other contexts where environment variables might not be inherited.
+#!/bin/sh
+# ssh-keygen wrapper for git commit signing (git/config: gpg.ssh.program).
+#
+# It pins two things, both because of who calls it. git also gets spawned by
+# systemd, desktop apps and editors, whose environment never went through shell
+# startup: SSH_AUTH_SOCK can be absent there, and a stripped PATH resolves no
+# bare command name on NixOS, where there is no /usr/bin with the usual tools.
+#
+# POSIX and standalone on purpose. With a fish shebang the wrapper died before
+# running whenever the caller lacked fish on PATH, and sourcing the shell config
+# dragged in ssh-agent setup, which writes $XDG_RUNTIME_DIR/ssh-keyring-askpass:
+# with XDG_RUNTIME_DIR unset that becomes /ssh-keyring-askpass and the write
+# fails. Reaching a single exec also cost the whole shell bootstrap.
+#
+# Nothing external is called to find the socket: uname, id and ls may all be
+# unreachable under the same stripped PATH. Both candidate sockets are checked by
+# existence, so a second user's agent on a shared machine could be picked, which
+# surfaces as a signing error rather than a wrong signature.
+#
+# Loading keys is not this script's job: ssh/config sets AddKeysToAgent and the
+# agent socket outlives shells. A missing key then reports an ssh-keygen error
+# instead of a passphrase prompt in a context with no tty.
 
-# Load platform identification and environment variables
-# This defines IS_DARWIN, IS_NIXOS, and handles keychain sourcing
-source ~/.config/fish/variables.fish
+# An inherited SSH_AUTH_SOCK that points at a dead agent is replaced, not trusted:
+# the shell bootstrap this wrapper replaces used to overwrite it unconditionally.
+if [ ! -S "$SSH_AUTH_SOCK" ]; then
+  for candidate in "$HOME/.ssh/agent.sock" /run/user/*/ssh-agent; do
+    if [ -S "$candidate" ]; then
+      SSH_AUTH_SOCK=$candidate
+      export SSH_AUTH_SOCK
+      break
+    fi
+  done
+fi
 
-# Set SSH_AUTH_SOCK if not already set (e.g. by keychain in variables.fish)
-if test -z "$SSH_AUTH_SOCK"
-    if $IS_DARWIN
-        # macOS uses launchd for ssh-agent
-        set -gx SSH_AUTH_SOCK "$HOME/.ssh/agent.sock"
-    else
-        # NixOS/Linux uses systemd ssh-agent socket
-        set -gx SSH_AUTH_SOCK "/run/user/"(id -u)"/ssh-agent"
-    end
-end
+keygen=/run/current-system/sw/bin/ssh-keygen
+if [ ! -x "$keygen" ]; then
+  keygen=$(command -v ssh-keygen)
+fi
 
-# Execute ssh-keygen with platform-specific path resolution
-# Why explicit paths matter:
-# - macOS: Uses standard /usr/bin paths, ssh-keygen is always in PATH
-# - NixOS: No /usr/bin; system binaries live in /run/current-system/sw/bin/
-#   Git invoked from non-Nix contexts (Node.js, editors) may lack proper PATH
-# - Other Linux: Standard /usr/bin/ssh-keygen, always in PATH
-if $IS_DARWIN
-    exec ssh-keygen $argv
-else if $IS_NIXOS
-    # NixOS: use explicit path to ensure availability in all contexts
-    exec /run/current-system/sw/bin/ssh-keygen $argv
-else
-    # Other Linux distros: fall back to PATH resolution
-    exec ssh-keygen $argv
-end
+if [ -z "$keygen" ]; then
+  echo "ssh-signing-wrapper: no ssh-keygen found" >&2
+  exit 127
+fi
+
+exec "$keygen" "$@"
