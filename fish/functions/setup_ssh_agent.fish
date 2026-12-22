@@ -110,7 +110,10 @@ function setup_ssh_agent --description "Initialize SSH agent and load keys"
         # script is cheap to rewrite per shell and never touches the repo,
         # dotter or .gitignore (the repo-wide 'bin/' ignore would have made
         # a checked-in copy invisible to git without 'add -f').
-        set -l askpass "$XDG_RUNTIME_DIR/ssh-keyring-askpass"
+        set -l runtime_dir $XDG_RUNTIME_DIR
+        test -n "$runtime_dir"
+        or set runtime_dir /run/user/(id -u)
+        set -l askpass "$runtime_dir/ssh-keyring-askpass"
         printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$SSH_PASSPHRASE"' >$askpass
         chmod 700 $askpass
 
