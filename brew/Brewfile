@@ -1,7 +1,5 @@
 # Upstream tap for iwe
 tap "iwe-org/iwe"
-# Upstream-recommended macOS tap for pay-respects
-tap "timescam/tap"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # Download with resuming and segmented downloading
@@ -164,8 +162,6 @@ brew "onefetch"
 brew "opencode"
 # Painless compression and decompression for your terminal
 brew "ouch"
-# Command suggestions, command-not-found and thefuck replacement (Rust)
-brew "pay-respects"
 # Command-line tool to generate, analyze, convert and manipulate colors
 brew "pastel"
 # AI agent toolkit
@@ -202,6 +198,8 @@ brew "rustup"
 brew "scc"
 # Intuitive find & replace CLI
 brew "sd"
+# Static analysis for shell scripts (complements shfmt, which only formats)
+brew "shellcheck"
 # Command-line interface for SQLite
 brew "sqlite"
 # Cross-shell prompt for astronauts
@@ -264,10 +262,15 @@ brew "yq"
 brew "zellij"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# macOS-only: GUI apps, fonts, window managers, VS Code extensions
+# (future Linux machines: brew stays CLI-only, GUI comes from flatpak)
+if OS.mac?
+# Upstream-recommended macOS tap for pay-respects
+tap "timescam/tap"
+# Command suggestions, command-not-found and thefuck replacement (Rust)
+brew "pay-respects"
 # Memory training application
 cask "anki"
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli"
 # Cross-platform text expander written in Rust
 cask "espanso"
 # Web browser
@@ -277,8 +280,6 @@ cask "firefox"
 cask "font-jetbrains-mono-nerd-font"
 # Primary terminal/editor font everywhere (matches maple-mono.NL-NF on NixOS)
 cask "font-maple-mono-nl-nf"
-# Set of tools to manage resources and applications hosted on Google Cloud
-cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Desktop client for GitHub repositories
@@ -295,6 +296,8 @@ cask "logseq"
 cask "maccy"
 # Visual diff and merge tool
 cask "meld"
+# Tiling window manager for macOS (Niri-style scrolling columns + Dwindle BSP)
+cask "omniwm"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Document editor
@@ -430,3 +433,4 @@ vscode "wholroyd.jinja"
 vscode "xoronic.pestfile"
 vscode "yzhang.markdown-all-in-one"
 vscode "ziglang.vscode-zig"
+end
