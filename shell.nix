@@ -15,6 +15,7 @@ pkgs.mkShell {
     treefmt
     nixfmt
     fish
+    shfmt
     stylua
     taplo
     jaq

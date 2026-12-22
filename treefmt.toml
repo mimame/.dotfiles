@@ -16,6 +16,14 @@ command = "fish_indent"
 options = ["-w"]
 includes = ["**/*.fish"]
 
+# POSIX glue launched from keybindings or from git lives in extensionless files,
+# so the include list names them instead of a suffix: bin/ also holds fish
+# scripts with no extension, which shfmt cannot parse.
+[formatter.shfmt]
+command = "shfmt"
+options = ["-w"]
+includes = ["**/*.sh", "tmux/scripts/*", "zellij/scripts/*", "bin/ssh-signing-wrapper"]
+
 [formatter.jaq]
 command = "jaq"
 includes = ["**/*.json"]
