@@ -39,14 +39,12 @@ repos:
         stages: [commit-msg]
 
       # Unified formatter pass using treefmt.
-      # Fixes a 10s delay:
-      # - Conflict: Prek captures output via pipes, but TERM indicates a smart TTY.
-      # - Bug: treefmt hangs waiting for TTY initialization/response.
-      # - Fix: TERM=dumb forces basic mode, skipping the timeout-prone TTY check.
+      # require_serial: treefmt keeps its index in a bolt DB; two concurrent runs
+      # fight over the file lock.
       - id: treefmt
         name: treefmt
         language: system
-        entry: env TERM=dumb treefmt
+        entry: treefmt
         require_serial: true
 
       # GitHub Actions workflow linter.
