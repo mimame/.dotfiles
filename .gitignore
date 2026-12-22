@@ -30,7 +30,8 @@ TODO.md
 lazygit/state.yml
 nvchad/lazy-lock.json
 result/
-ssh
+ssh/*
+!ssh/config
 vifm-*
 vifminfo*
 .nix-gems
