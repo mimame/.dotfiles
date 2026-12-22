@@ -526,6 +526,10 @@
   # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logdate
   # Default to human-readable relative dates
   date   = auto:human
+  # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logshowSignature
+  # Show signature status inline in git log: signing everything is only useful
+  # if an unsigned commit is visible without passing --show-signature
+  showSignature = true
   # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logfollow
   # Follow file renames in git log
   follow = true
