@@ -526,10 +526,6 @@
   # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logdate
   # Default to human-readable relative dates
   date   = auto:human
-  # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logshowSignature
-  # Show signature status inline in git log: signing everything is only useful
-  # if an unsigned commit is visible without passing --show-signature
-  showSignature = true
   # https://git-scm.com/docs/git-config#Documentation/git-config.txt-logfollow
   # Follow file renames in git log
   follow = true
@@ -570,7 +566,8 @@
 
 [pretty]
   # Custom log formats
-  lg = %C(bold red)%h%Creset -%C(auto)%d%Creset %s %C(bold green)(%cr) %C(bold blue)<%an>%Creset
+  # %G? signature letter: G verified, N unsigned, U valid but key not allowed, E unverifiable
+  lg = %C(bold red)%h%Creset %C(dim)[%G?]%C(auto) -%C(auto)%d%Creset %s %C(bold green)(%cr) %C(bold blue)<%an>%Creset
   rf = * %C(bold red)%h%Creset - %<(10)%C(bold)%gD %Creset- %C(auto)%d %gs %C(bold green)(%cr) %C(bold blue)<%an>%Creset
 
 [pull]
