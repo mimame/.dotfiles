@@ -1,7 +1,7 @@
 function imgdup --description "Visually similar images by perceptual hash (czkawka image): PNG saved as JPG, resized or recompressed photos"
     # Byte comparison (dedup, lintfs) cannot see these; this index can.
-    # Reports only: review thumbnails in krokiet, the TUI shipped with
-    # czkawka, before deleting anything.
+    # Reports only on purpose: review thumbnails in krokiet (the TUI shipped
+    # with czkawka), or delete per run on a raw czkawka_cli image call with -D.
     if test (count $argv) -eq 0
         echo "Usage: imgdup <dir> [dir...]"
         return 1
