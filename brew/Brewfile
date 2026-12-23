@@ -26,6 +26,8 @@ brew "carapace"
 brew "zstd"
 # Lint commit messages according to a commit convention
 brew "commitlint"
+# Duplicate file finder suite: CLI, GTK GUI and TUI (krokiet)
+brew "czkawka"
 # Structural diff tool, git's diff.tool
 brew "difftastic"
 # Clean Markdown extraction from HTML (obsidian defuddle skill)
@@ -178,6 +180,8 @@ brew "qpdf"
 brew "r"
 # Fast, efficient and secure backup program
 brew "restic"
+# Fast filesystem linter: duplicates, empty files, broken links
+brew "rmlint"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # ripgrep wrapper that also searches PDFs, Office docs, archives and sqlite

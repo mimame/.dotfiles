@@ -53,6 +53,13 @@ set -l rsync_flags '--archive --hard-links --human-readable --info=progress2 --u
 abbr rsync "rsync $rsync_flags"
 abbr rs "rsync $rsync_flags"
 
+# Filesystem lint (rmlint): strict dupes plus empty files/dirs and broken links.
+# The 4 KiB floor trims dupe matching only; the empty/broken lint still reports.
+# Writes rmlint.sh + rmlint.json in the CWD: review the script, then run it to delete.
+if command -q rmlint
+    abbr lintfs 'command rmlint --size=4k --no-crossdev --paranoid --progress'
+end
+
 # --- Search and Find ---
 # All ripgrep behind one shared expansion (grep, rg and s behave alike)
 set -l rg_cmd "rg --ignore-file $XDG_CONFIG_HOME/fd/ignore"

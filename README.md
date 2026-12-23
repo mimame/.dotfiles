@@ -82,6 +82,8 @@ This curated selection empowers a focused, efficient, and enjoyable workflow. Al
 - [yazi](https://yazi-rs.github.io): Blazing-fast terminal file manager written in Rust, based on async I/O.
 - [clifm](https://github.com/leo-arch/clifm): The shell-like, command-line terminal file manager.
 - [broot](https://dystroy.org/broot/): A new way to navigate directory trees.
+- [czkawka](https://github.com/qarmin/czkawka): Duplicate finder suite (content, similar images, broken files) with CLI, TUI and GUI.
+- [rmlint](https://github.com/sahib/rmlint): Finds duplicates, empty files and broken links, and scripts their removal.
 
 ## MIME Management
 

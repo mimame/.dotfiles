@@ -31,6 +31,10 @@
       gdu # Fast disk usage analyzer
       ncdu # NCurses disk usage analyzer
 
+      # --- Dedup & Cleanup ---
+      czkawka # Duplicate file finder suite (cli, gui, krokiet)
+      rmlint # Filesystem lint: dupes, empty files, bad links
+
       # --- File Search & Manipulation ---
       eza # Modern ls replacement (colors, icons, git)
       fd # Fast, user-friendly find alternative
