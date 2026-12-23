@@ -74,9 +74,8 @@ keymap = [
   { on = [ "<Space>", "y" ], run = "copy path", desc = "Copy path" },
   { on = [ "<Space>", "f" ], run = "plugin smart-filter", desc = "Smart filter" },
   { on = [ "<Space>", "s" ], run = "search --via=fd", desc = "Search files" },
-  # WHY ouch not official compress.yazi: compress (Nov 2026) needs yazi nightly
-  # (fs.safename etc.) and 7-Zip; would also break the shared NixOS rev pin.
-  # Revisit when stable yazi ships those APIs — see todo-improvements.md (Y2)
+  # TODO: revisit when stable yazi ships those APIs (yazi#4477): compress.yazi
+  # adds progress, passwords and cross-directory output over raw ouch.
   { on = [ "<Space>", "c" ], run = "plugin ouch", desc = "Compress with ouch" },
   { on = [ "<Space>", "x" ], run = "open --launcher=extract", desc = "Extract here (ouch)" },
   { on = [ "<Space>", "e" ], run = 'shell "${EDITOR:-hx} %s" --block', desc = "Edit with $EDITOR" },
